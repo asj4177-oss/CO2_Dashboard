@@ -453,3 +453,52 @@ body {
     .zoom-modal { padding: 15px; }
     .zoom-modal img { width: 100%; height: 85%; }
 }
+
+
+/* === 지정된 그래프 크기만 조절 (그 외 디자인/레이아웃은 유지) === */
+#energy .chart-image {
+    width: 55% !important;
+    max-width: 550px !important;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ⑧ 누적 CO₂ 배출량 상위 5개국 */
+#change img.chart-image[src*="06_cumulative_top5.png"] {
+    width: 60% !important;
+    max-width: 600px !important;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ⑨ 생산 기반 vs 소비 기반: 기존보다 조금 더 축소 */
+#structure img.chart-image[src*="09_production_vs_consumption.png"] {
+    width: 50% !important;
+    max-width: 600px !important;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ⑩ 기후·경제 지표 상관관계 */
+#structure img.chart-image[src*="10_corr_heatmap.png"] {
+    width: 65% !important;
+    max-width: 600px !important;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+
+/* 작은 화면에서는 대상 그래프가 너무 작아지지 않도록 조정 */
+@media (max-width: 600px) {
+    #energy .chart-image,
+    #change img.chart-image[src*="06_cumulative_top5.png"],
+    #structure img.chart-image[src*="09_production_vs_consumption.png"],
+    #structure img.chart-image[src*="10_corr_heatmap.png"] {
+        width: 92% !important;
+        max-width: 100% !important;
+    }
+}
